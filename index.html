@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>QA Test App</title>
+</head>
+<body>
+    <h1>Вход в систему</h1>
+    <form id="login-form">
+        <div>
+            <label for="username">Имя пользователя</label>
+            <input type="text" id="username" data-testid="username-input" />
+        </div>
+        <div>
+            <label for="password">Пароль</label>
+            <input type="password" id="password" data-testid="password-input" />
+        </div>
+        <button type="submit" data-testid="login-btn">Войти</button>
+    </form>
+    
+    <div id="error-message" style="color: red; display: none;" data-testid="error-msg">
+        Неверный логин или пароль
+    </div>
+    <div id="success-message" style="color: green; display: none;" data-testid="success-msg">
+        Успешный вход!
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if (user === 'admin' && pass === 'admin123') {
+                document.getElementById('success-message').style.display = 'block';
+                document.getElementById('error-message').style.display = 'none';
+            } else {
+                document.getElementById('error-message').style.display = 'block';
+                document.getElementById('success-message').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

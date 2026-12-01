@@ -1,0 +1,34 @@
+import { Page, Locator } from '@playwright/test';
+
+export class LoginPage {
+  readonly page: Page;
+  readonly usernameInput: Locator;
+  readonly passwordInput: Locator;
+  readonly loginButton: Locator;
+  readonly usernameLabel: Locator;
+  readonly passwordLabel: Locator;
+  
+  //Хронение текстовых переменный
+  readonly EXPECTED_USERNAME_TEXT = 'Имя пользователя';
+  readonly EXPECTED_PASSWORD_TEXT = 'Пароль';
+
+  constructor(page: Page) {
+    this.page = page;
+    this.usernameInput = page.getByTestId('username-input');
+    this.passwordInput = page.getByTestId('password-input');
+    this.loginButton = page.getByTestId('login-btn');
+    this.usernameLabel = page.getByText('Имя пользователя', { exact: true });
+    this.passwordLabel = page.getByText('Пароль', { exact: true });
+    
+  }
+
+  async goto() {
+    // Переход по базовому URL. Так как в конфиге задан baseURL, 
+    // можно просто вызвать пустую строку или не передавать аргумент
+    await this.page.goto(''); 
+  }
+
+  async login(username: string, pass: string) {
+    // Заполни поля и кликни по кнопке
+  }
+}

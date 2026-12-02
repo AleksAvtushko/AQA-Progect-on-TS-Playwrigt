@@ -24,13 +24,18 @@
    npm install
 
 2. Установите браузеры для Playwright:
+    ```bash
     npx playwright install
 
 3. Запустите все тесты в фоновом режиме (Headless):
+    ```bash
     npx playwright test
 
 4. Запустите тесты в интерактивном режиме (с открытием браузера):
+    ```bash
     npx playwright test --headed
 
 5. Посмотрите отчет о прохождении тестов:
+    ```bash
     npx playwright show-report
+    

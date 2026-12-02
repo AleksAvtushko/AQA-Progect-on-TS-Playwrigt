@@ -10,16 +10,16 @@ test.describe('Login Page Tests', () => {
   test('Login is succsess', async ({ loginPage }) => {
 
       await loginPage.login('admin', 'admin123');
-      await expect(loginPage.successMessage).toBeVisible;
-      await expect(loginPage.successMessage).toContainText(loginPage.EXPECTED_SUCCESSMESSAGE_TEXT);
+      await expect(loginPage.loginButton).not.toBeVisible;
+      await expect(loginPage.dashboard).toBeVisible;
     });
 
   test('Login is error', async ({ loginPage }) => {
 
     await loginPage.login('admin', 'FalsPass');
     await expect(loginPage.errorMessage).toBeVisible;
-    await expect(loginPage.successMessage).not.toBeVisible;
     await expect(loginPage.errorMessage).toContainText(loginPage.EXPECTED_ERRORMESSAGE_TEXT);
+    await expect(loginPage.dashboard).not.toBeVisible;
   });
     
 

@@ -7,18 +7,27 @@ export class LoginPage {
   readonly loginButton: Locator;
   readonly usernameLabel: Locator;
   readonly passwordLabel: Locator;
+  readonly successMessage: Locator;
+  readonly errorMessage: Locator;
   
   //Хронение текстовых переменный
   readonly EXPECTED_USERNAME_TEXT = 'Имя пользователя';
   readonly EXPECTED_PASSWORD_TEXT = 'Пароль';
+  readonly EXPECTED_SUCCESSMESSAGE_TEXT = 'Успешный вход!';
+  readonly EXPECTED_ERRORMESSAGE_TEXT = 'Неверный логин или пароль';
 
   constructor(page: Page) {
     this.page = page;
     this.usernameInput = page.getByTestId('username-input');
     this.passwordInput = page.getByTestId('password-input');
+    //Buttns
     this.loginButton = page.getByTestId('login-btn');
+    //Labels
     this.usernameLabel = page.getByText('Имя пользователя', { exact: true });
     this.passwordLabel = page.getByText('Пароль', { exact: true });
+    // Messages 
+    this.successMessage = page.getByTestId('success-msg');
+    this.errorMessage = page.getByTestId('error-msg')
     
   }
 

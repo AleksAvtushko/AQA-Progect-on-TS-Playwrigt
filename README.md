@@ -38,4 +38,8 @@
 5. Посмотрите отчет о прохождении тестов:
     ```bash
     npx playwright show-report
+
+6. Запуск playwright UI окна
+    ```bash
+    npx playwright test --ui
     

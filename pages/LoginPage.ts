@@ -37,6 +37,8 @@ export class LoginPage {
   }
 
   async login(username: string, pass: string) {
+    await this.usernameInput.fill(username);
+    await this.passwordInput.fill(pass);
     await this.loginButton.click();
     
   }

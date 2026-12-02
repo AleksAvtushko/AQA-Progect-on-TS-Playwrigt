@@ -39,7 +39,7 @@
     ```bash
     npx playwright show-report
 
-6. Запуск playwright UI окна
+6. Запуск playwright UI
     ```bash
     npx playwright test --ui
     

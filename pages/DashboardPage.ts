@@ -11,6 +11,7 @@ export class DashboardPage {
   readonly userBadgeButton: Locator;
   readonly addTodoButton: Locator;
   readonly fetchDataButton: Locator;
+  readonly dashboard: Locator;
   
   
   //Хронение текстовых переменный
@@ -20,6 +21,7 @@ export class DashboardPage {
     this.page = page;
     this.newTodoInput = page.getByTestId('new-todo-input');
     this.userMenu = page.getByTestId('user-menu');
+    this.dashboard = page.getByTestId('dashboard');
 
     //Buttns
     this.logoutButton = page.getByTestId('logout-btn');

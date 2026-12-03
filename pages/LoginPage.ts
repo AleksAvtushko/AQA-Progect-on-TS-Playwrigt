@@ -4,6 +4,7 @@ export class LoginPage {
   readonly page: Page;
   readonly usernameInput: Locator;
   readonly passwordInput: Locator;
+  readonly loginForm: Locator;
   readonly loginButton: Locator;
   readonly dashboard: Locator;
   readonly usernameLabel: Locator;
@@ -19,6 +20,7 @@ export class LoginPage {
     this.page = page;
     this.usernameInput = page.getByTestId('username-input');
     this.passwordInput = page.getByTestId('password-input');
+    this.loginForm = page.locator('#login-form');
     this.dashboard = page.getByTestId('dashboard');
     //Buttns
     this.loginButton = page.getByTestId('login-btn');

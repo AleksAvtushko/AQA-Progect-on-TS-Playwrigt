@@ -7,11 +7,20 @@ test.describe('Login Page Tests', () => {
     await expect(loginPage.passwordLabel).toHaveText(loginPage.EXPECTED_PASSWORD_TEXT);
   });
 
-  test('Login is succsess', async ({ loginPage }) => {
-
+  test('Login as Admin is succsess', async ({ loginPage, dashboardPage }) => {
       await loginPage.login('admin', 'admin123');
       await expect(loginPage.loginButton).not.toBeVisible;
       await expect(loginPage.dashboard).toBeVisible;
+      await expect(dashboardPage.userBadgeButton).toHaveText('ADMIN ▼');
+
+    });
+
+  test('Login as User is succsess', async ({ loginPage, dashboardPage }) => {
+      await loginPage.login('user', 'user123');
+      await expect(loginPage.loginButton).not.toBeVisible;
+      await expect(loginPage.dashboard).toBeVisible;
+      await expect(dashboardPage.userBadgeButton).toHaveText('USER ▼');
+
     });
 
   test('Login is error', async ({ loginPage }) => {
@@ -21,6 +30,7 @@ test.describe('Login Page Tests', () => {
     await expect(loginPage.errorMessage).toContainText(loginPage.EXPECTED_ERRORMESSAGE_TEXT);
     await expect(loginPage.dashboard).not.toBeVisible;
   });
+
     
 
 });

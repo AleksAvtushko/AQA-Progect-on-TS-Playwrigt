@@ -1,6 +1,6 @@
 # QA Automation Project (Playwright + TypeScript)
 
-Это проект построен для демонстрации работы с архетектурой атотестов на базе Playwright -> TypeScript, с использованием fixtures и PageObject моделей.
+Это проект построен для демонстрации работы с архетектурой автотестов на базе Playwright -> TypeScript, с использованием fixtures и PageObject моделей.
 
 ## 🛠 Стек технологий
 *   **Язык:** TypeScript

@@ -2,7 +2,6 @@ import { test, expect } from '../../fixtures/base';
 import * as allure from 'allure-js-commons';
 
 test.describe('Dashboard Tests', () => {
-  
   test('User menu dropdown opens on hover', async ({ authorizedLoginPageAdmin, dashboardPage }) => {
     await allure.step('Verify Admin is logged in', async () => {
       await expect(dashboardPage.userBadgeButton).toHaveText('ADMIN ▼');
@@ -21,7 +20,11 @@ test.describe('Dashboard Tests', () => {
     });
   });
 
-  test('User can logout and return to login page', async ({ authorizedLoginPageAdmin, dashboardPage, page }) => {
+  test('User can logout and return to login page', async ({
+    authorizedLoginPageAdmin,
+    dashboardPage,
+    page,
+  }) => {
     await allure.step('Hover and click Logout', async () => {
       await dashboardPage.userMenu.hover();
       await dashboardPage.logoutButton.click();
@@ -65,11 +68,17 @@ test.describe('Dashboard Tests', () => {
     });
 
     await allure.step('Verify the task is removed from the list', async () => {
-      await expect(dashboardPage.todoItem.filter({ hasText: 'Добавить Автотест' })).not.toBeVisible();
+      await expect(
+        dashboardPage.todoItem.filter({ hasText: 'Добавить Автотест' }),
+      ).not.toBeVisible();
     });
   });
 
-  test('Delete button dosnt display for the user', async ({ authorizedLoginPageUser, dashboardPage, page }) => {
+  test('Delete button dosnt display for the user', async ({
+    authorizedLoginPageUser,
+    dashboardPage,
+    page,
+  }) => {
     await allure.step('Create a new task as User', async () => {
       await dashboardPage.newTodoInput.fill('Добавить Автотест');
       await dashboardPage.addTodoButton.click();
@@ -80,22 +89,25 @@ test.describe('Dashboard Tests', () => {
     });
   });
 
-  test('Modal message popUp is opened', async ({ authorizedLoginPageAdmin, dashboardPage, page }) => {
+  test('Modal message popUp is opened', async ({
+    authorizedLoginPageAdmin,
+    dashboardPage,
+    page,
+  }) => {
     await allure.step('Click Delete button for an existing task', async () => {
       await dashboardPage.todoItem
         .filter({ hasText: 'Настроить Page Object Model' })
         .getByTestId('delete-todo-btn')
         .click();
     });
-    
 
     await allure.step('Verify modal window and its content', async () => {
       await expect(dashboardPage.confirmModal).toBeVisible();
-      await expect(dashboardPage.modalMessage).toHaveText('Вы уверены, что хотите удалить задачу? s');
+      await expect(dashboardPage.modalMessage).toHaveText(
+        'Вы уверены, что хотите удалить задачу? s',
+      );
       await expect(dashboardPage.cancelDeleteButton).toBeVisible();
       await expect(dashboardPage.confirmDeleteButton).toBeVisible();
     });
-    
   });
-
 });

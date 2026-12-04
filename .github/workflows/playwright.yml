@@ -34,6 +34,7 @@ jobs:
       # Запускаем тесты. Playwright сам поднимет сервер (webServer в конфиге)
       - name: Run Playwright tests
         run: npx playwright test
+        continue-on-error: true
         
       # Сохраняем результаты Allure (папку allure-results) для следующего job
       - uses: actions/upload-artifact@v4

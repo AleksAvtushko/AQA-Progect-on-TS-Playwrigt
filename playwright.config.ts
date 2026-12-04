@@ -6,13 +6,10 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: [
-    ['html', { open: 'never' }],
-    ['list'],
-  ],
+  reporter: [['html', { open: 'never' }], ['list']],
 
   webServer: {
-    command: 'npx serve .',     // Запускаем сервер в текущей папке
+    command: 'npx serve .', // Запускаем сервер в текущей папке
     url: 'http://localhost:3000', // Ждем, пока он запустится по этому адресу
     reuseExistingServer: !process.env.CI, // Если сервер уже запущен, не запускать новый
   },

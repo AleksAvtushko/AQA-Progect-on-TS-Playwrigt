@@ -1,255 +1,377 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>QA Test App — Playwright Sandbox</title>
     <style>
-        body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; line-height: 1.5; }
-        .hidden { display: none !important; }
-        .card { border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
-        .form-group { margin-bottom: 12px; }
-        label { display: block; margin-bottom: 4px; font-weight: 500; }
-        input[type="text"], input[type="password"] { width: 100%; padding: 8px; box-sizing: border-box; }
-        button { padding: 8px 14px; cursor: pointer; border-radius: 4px; border: 1px solid #ccc; background: #f5f5f5; }
-        button.primary { background: #0066cc; color: white; border-color: #0052a3; }
-        button:disabled { opacity: 0.6; cursor: not-allowed; }
-        .error { color: #d93025; margin-top: 10px; }
-        .todo-item { display: flex; align-items: center; justify-content: space-between; padding: 8px; border-bottom: 1px solid #eee; }
-        .todo-item.completed span { text-decoration: line-through; color: #888; }
-        .filters { margin: 15px 0; display: flex; gap: 8px; }
-        .filters button.active { background: #333; color: #fff; }
-        .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; }
-        .modal { background: white; padding: 20px; border-radius: 8px; width: 300px; }
-        .dropdown { position: relative; display: inline-block; }
-        .dropdown-content { display: none; position: absolute; right: 0; background: white; border: 1px solid #ccc; min-width: 150px; z-index: 1; }
-        .dropdown:hover .dropdown-content { display: block; }
-        .dropdown-content button { width: 100%; text-align: left; border: none; background: none; padding: 10px; }
-        .dropdown-content button:hover { background: #f0f0f0; }
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 0 20px;
+        line-height: 1.5;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+      .form-group {
+        margin-bottom: 12px;
+      }
+      label {
+        display: block;
+        margin-bottom: 4px;
+        font-weight: 500;
+      }
+      input[type='text'],
+      input[type='password'] {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+      }
+      button {
+        padding: 8px 14px;
+        cursor: pointer;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        background: #f5f5f5;
+      }
+      button.primary {
+        background: #0066cc;
+        color: white;
+        border-color: #0052a3;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .error {
+        color: #d93025;
+        margin-top: 10px;
+      }
+      .todo-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px;
+        border-bottom: 1px solid #eee;
+      }
+      .todo-item.completed span {
+        text-decoration: line-through;
+        color: #888;
+      }
+      .filters {
+        margin: 15px 0;
+        display: flex;
+        gap: 8px;
+      }
+      .filters button.active {
+        background: #333;
+        color: #fff;
+      }
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        width: 300px;
+      }
+      .dropdown {
+        position: relative;
+        display: inline-block;
+      }
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        right: 0;
+        background: white;
+        border: 1px solid #ccc;
+        min-width: 150px;
+        z-index: 1;
+      }
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+      .dropdown-content button {
+        width: 100%;
+        text-align: left;
+        border: none;
+        background: none;
+        padding: 10px;
+      }
+      .dropdown-content button:hover {
+        background: #f0f0f0;
+      }
     </style>
-</head>
-<body>
-
+  </head>
+  <body>
     <!-- СЕКЦИЯ АВТОРИЗАЦИИ -->
     <section id="auth-section" class="card">
-        <h1>Вход в систему</h1>
-        <form id="login-form">
-            <div class="form-group">
-                <label for="username">Имя пользователя</label>
-                <input type="text" id="username" data-testid="username-input" placeholder="admin / user / locked" />
-            </div>
-            <div class="form-group">
-                <label for="password">Пароль</label>
-                <input type="password" id="password" data-testid="password-input" placeholder="admin123 / user123" />
-            </div>
-            <button type="submit" class="primary" id="login-btn" data-testid="login-btn">Войти</button>
-        </form>
-        
-        <div id="loader" class="hidden" data-testid="login-loader">Проверка учетных данных...</div>
-        <div id="error-message" class="error hidden" data-testid="error-msg"></div>
+      <h1>Вход в систему</h1>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Имя пользователя</label>
+          <input
+            type="text"
+            id="username"
+            data-testid="username-input"
+            placeholder="admin / user / locked"
+          />
+        </div>
+        <div class="form-group">
+          <label for="password">Пароль</label>
+          <input
+            type="password"
+            id="password"
+            data-testid="password-input"
+            placeholder="admin123 / user123"
+          />
+        </div>
+        <button type="submit" class="primary" id="login-btn" data-testid="login-btn">Войти</button>
+      </form>
+
+      <div id="loader" class="hidden" data-testid="login-loader">Проверка учетных данных...</div>
+      <div id="error-message" class="error hidden" data-testid="error-msg"></div>
     </section>
 
     <!-- СЕКЦИЯ ДАШБОРДА (появляется после входа) -->
     <section id="dashboard-section" class="hidden" data-testid="dashboard">
-        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-            <h2>Панель управления</h2>
-            <!-- Hover меню для тренировки locator.hover() -->
-            <div class="dropdown" data-testid="user-menu">
-                <button id="user-badge" data-testid="user-badge">Профиль ▼</button>
-                <div class="dropdown-content">
-                    <button id="logout-btn" data-testid="logout-btn">Выйти</button>
-                </div>
-            </div>
-        </header>
+      <header
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 20px;
+        "
+      >
+        <h2>Панель управления</h2>
+        <!-- Hover меню для тренировки locator.hover() -->
+        <div class="dropdown" data-testid="user-menu">
+          <button id="user-badge" data-testid="user-badge">Профиль ▼</button>
+          <div class="dropdown-content">
+            <button id="logout-btn" data-testid="logout-btn">Выйти</button>
+          </div>
+        </div>
+      </header>
 
-        <!-- Блок работы со списком (Locators, .filter, assertions) -->
-        <div class="card">
-            <h3>Список задач</h3>
-            <div style="display: flex; gap: 8px;">
-                <input type="text" id="new-todo-input" data-testid="new-todo-input" placeholder="Новая задача..." />
-                <button id="add-todo-btn" class="primary" data-testid="add-todo-btn">Добавить</button>
-            </div>
-
-            <div class="filters" data-testid="todo-filters">
-                <button data-filter="all" class="active">Все</button>
-                <button data-filter="active">Активные</button>
-                <button data-filter="completed">Выполненные</button>
-            </div>
-
-            <div id="todo-list" data-testid="todo-list"></div>
+      <!-- Блок работы со списком (Locators, .filter, assertions) -->
+      <div class="card">
+        <h3>Список задач</h3>
+        <div style="display: flex; gap: 8px">
+          <input
+            type="text"
+            id="new-todo-input"
+            data-testid="new-todo-input"
+            placeholder="Новая задача..."
+          />
+          <button id="add-todo-btn" class="primary" data-testid="add-todo-btn">Добавить</button>
         </div>
 
-        <!-- Блок для сетевых запросов и загрузки файлов -->
-        <div class="card">
-            <h3>Инструменты QA</h3>
-            <div class="form-group">
-                <button id="fetch-data-btn" data-testid="fetch-data-btn">Загрузить данные с API (/api/status)</button>
-                <span id="api-result" data-testid="api-result" style="margin-left: 10px;"></span>
-            </div>
-            <div class="form-group">
-                <label for="file-upload">Прикрепить отчет (тест setInputFiles):</label>
-                <input type="file" id="file-upload" data-testid="file-upload" />
-                <div id="file-info" data-testid="file-info" style="font-size: 0.9em; color: #555; margin-top: 4px;"></div>
-            </div>
+        <div class="filters" data-testid="todo-filters">
+          <button data-filter="all" class="active">Все</button>
+          <button data-filter="active">Активные</button>
+          <button data-filter="completed">Выполненные</button>
         </div>
+
+        <div id="todo-list" data-testid="todo-list"></div>
+      </div>
+
+      <!-- Блок для сетевых запросов и загрузки файлов -->
+      <div class="card">
+        <h3>Инструменты QA</h3>
+        <div class="form-group">
+          <button id="fetch-data-btn" data-testid="fetch-data-btn">
+            Загрузить данные с API (/api/status)
+          </button>
+          <span id="api-result" data-testid="api-result" style="margin-left: 10px"></span>
+        </div>
+        <div class="form-group">
+          <label for="file-upload">Прикрепить отчет (тест setInputFiles):</label>
+          <input type="file" id="file-upload" data-testid="file-upload" />
+          <div
+            id="file-info"
+            data-testid="file-info"
+            style="font-size: 0.9em; color: #555; margin-top: 4px"
+          ></div>
+        </div>
+      </div>
     </section>
 
     <!-- МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ -->
     <div id="confirm-modal" class="modal-backdrop hidden" data-testid="confirm-modal">
-        <div class="modal">
-            <p data-testid="modal-message">Вы уверены, что хотите удалить задачу?</p>
-            <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 15px;">
-                <button id="cancel-delete-btn" data-testid="cancel-delete-btn">Отмена</button>
-                <button id="confirm-delete-btn" class="primary" data-testid="confirm-delete-btn">Удалить</button>
-            </div>
+      <div class="modal">
+        <p data-testid="modal-message">Вы уверены, что хотите удалить задачу?</p>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 15px">
+          <button id="cancel-delete-btn" data-testid="cancel-delete-btn">Отмена</button>
+          <button id="confirm-delete-btn" class="primary" data-testid="confirm-delete-btn">
+            Удалить
+          </button>
         </div>
+      </div>
     </div>
 
     <script>
-        let currentUserRole = null;
-        let todos = [
-            { id: 1, text: 'Написать первый тест на Playwright', completed: true },
-            { id: 2, text: 'Настроить Page Object Model', completed: false }
-        ];
-        let currentFilter = 'all';
-        let todoIdToDelete = null;
+      let currentUserRole = null;
+      let todos = [
+        { id: 1, text: 'Написать первый тест на Playwright', completed: true },
+        { id: 2, text: 'Настроить Page Object Model', completed: false },
+      ];
+      let currentFilter = 'all';
+      let todoIdToDelete = null;
 
-        // 1. Логика авторизации с искусственной задержкой
-        document.getElementById('login-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const user = document.getElementById('username').value.trim();
-            const pass = document.getElementById('password').value.trim();
-            const loginBtn = document.getElementById('login-btn');
-            const loader = document.getElementById('loader');
-            const errorMsg = document.getElementById('error-message');
+      // 1. Логика авторизации с искусственной задержкой
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const user = document.getElementById('username').value.trim();
+        const pass = document.getElementById('password').value.trim();
+        const loginBtn = document.getElementById('login-btn');
+        const loader = document.getElementById('loader');
+        const errorMsg = document.getElementById('error-message');
 
-            errorMsg.classList.add('hidden');
-            loginBtn.disabled = true;
-            loader.classList.remove('hidden');
+        errorMsg.classList.add('hidden');
+        loginBtn.disabled = true;
+        loader.classList.remove('hidden');
 
-            setTimeout(() => {
-                loginBtn.disabled = false;
-                loader.classList.add('hidden');
+        setTimeout(() => {
+          loginBtn.disabled = false;
+          loader.classList.add('hidden');
 
-                if (user === 'locked') {
-                    errorMsg.textContent = 'Пользователь заблокирован администратором';
-                    errorMsg.classList.remove('hidden');
-                } else if ((user === 'admin' && pass === 'admin123') || (user === 'user' && pass === 'user123')) {
-                    currentUserRole = user;
-                    document.getElementById('user-badge').textContent = `${user.toUpperCase()} ▼`;
-                    document.getElementById('auth-section').classList.add('hidden');
-                    document.getElementById('dashboard-section').classList.remove('hidden');
-                    renderTodos();
-                } else {
-                    errorMsg.textContent = 'Неверный логин или пароль';
-                    errorMsg.classList.remove('hidden');
-                }
-            }, 800);
+          if (user === 'locked') {
+            errorMsg.textContent = 'Пользователь заблокирован администратором';
+            errorMsg.classList.remove('hidden');
+          } else if (
+            (user === 'admin' && pass === 'admin123') ||
+            (user === 'user' && pass === 'user123')
+          ) {
+            currentUserRole = user;
+            document.getElementById('user-badge').textContent = `${user.toUpperCase()} ▼`;
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('dashboard-section').classList.remove('hidden');
+            renderTodos();
+          } else {
+            errorMsg.textContent = 'Неверный логин или пароль';
+            errorMsg.classList.remove('hidden');
+          }
+        }, 800);
+      });
+
+      // Выход
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        currentUserRole = null;
+        document.getElementById('login-form').reset();
+        document.getElementById('dashboard-section').classList.add('hidden');
+        document.getElementById('auth-section').classList.remove('hidden');
+      });
+
+      // 2. Рендер и управление списком задач
+      function renderTodos() {
+        const list = document.getElementById('todo-list');
+        list.innerHTML = '';
+
+        const filtered = todos.filter((t) => {
+          if (currentFilter === 'active') return !t.completed;
+          if (currentFilter === 'completed') return t.completed;
+          return true;
         });
 
-        // Выход
-        document.getElementById('logout-btn').addEventListener('click', () => {
-            currentUserRole = null;
-            document.getElementById('login-form').reset();
-            document.getElementById('dashboard-section').classList.add('hidden');
-            document.getElementById('auth-section').classList.remove('hidden');
-        });
+        filtered.forEach((todo) => {
+          const item = document.createElement('div');
+          item.className = `todo-item ${todo.completed ? 'completed' : ''}`;
+          item.setAttribute('data-testid', 'todo-item');
 
-        // 2. Рендер и управление списком задач
-        function renderTodos() {
-            const list = document.getElementById('todo-list');
-            list.innerHTML = '';
+          // Кнопка удаления доступна только роли admin
+          const deleteBtnHtml =
+            currentUserRole === 'admin'
+              ? `<button data-testid="delete-todo-btn" onclick="askDelete(${todo.id})">Удалить</button>`
+              : '';
 
-            const filtered = todos.filter(t => {
-                if (currentFilter === 'active') return !t.completed;
-                if (currentFilter === 'completed') return t.completed;
-                return true;
-            });
-
-            filtered.forEach(todo => {
-                const item = document.createElement('div');
-                item.className = `todo-item ${todo.completed ? 'completed' : ''}`;
-                item.setAttribute('data-testid', 'todo-item');
-
-                // Кнопка удаления доступна только роли admin
-                const deleteBtnHtml = currentUserRole === 'admin' 
-                    ? `<button data-testid="delete-todo-btn" onclick="askDelete(${todo.id})">Удалить</button>` 
-                    : '';
-
-                item.innerHTML = `
+          item.innerHTML = `
                     <label style="display: flex; align-items: center; gap: 8px; margin: 0; cursor: pointer;">
                         <input type="checkbox" ${todo.completed ? 'checked' : ''} onchange="toggleTodo(${todo.id})" />
                         <span>${todo.text}</span>
                     </label>
                     ${deleteBtnHtml}
                 `;
-                list.appendChild(item);
-            });
+          list.appendChild(item);
+        });
+      }
+
+      document.getElementById('add-todo-btn').addEventListener('click', () => {
+        const input = document.getElementById('new-todo-input');
+        const text = input.value.trim();
+        if (!text) return;
+        todos.push({ id: Date.now(), text, completed: false });
+        input.value = '';
+        renderTodos();
+      });
+
+      window.toggleTodo = (id) => {
+        const todo = todos.find((t) => t.id === id);
+        if (todo) todo.completed = !todo.completed;
+        renderTodos();
+      };
+
+      // 3. Модальное окно удаления
+      window.askDelete = (id) => {
+        todoIdToDelete = id;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      };
+
+      document.getElementById('cancel-delete-btn').addEventListener('click', () => {
+        todoIdToDelete = null;
+        document.getElementById('confirm-modal').classList.add('hidden');
+      });
+
+      document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+        todos = todos.filter((t) => t.id !== todoIdToDelete);
+        todoIdToDelete = null;
+        document.getElementById('confirm-modal').classList.add('hidden');
+        renderTodos();
+      });
+
+      // Фильтры
+      document.querySelectorAll('.filters button').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          document.querySelectorAll('.filters button').forEach((b) => b.classList.remove('active'));
+          e.target.classList.add('active');
+          currentFilter = e.target.getAttribute('data-filter');
+          renderTodos();
+        });
+      });
+
+      // 4. Сетевой запрос для тренировки page.route()
+      document.getElementById('fetch-data-btn').addEventListener('click', async () => {
+        const resultEl = document.getElementById('api-result');
+        resultEl.textContent = 'Загрузка...';
+        try {
+          const res = await fetch('/api/status');
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          resultEl.textContent = `Ответ: ${data.status}`;
+        } catch (err) {
+          resultEl.textContent = `Ошибка сети: ${err.message}`;
         }
+      });
 
-        document.getElementById('add-todo-btn').addEventListener('click', () => {
-            const input = document.getElementById('new-todo-input');
-            const text = input.value.trim();
-            if (!text) return;
-            todos.push({ id: Date.now(), text, completed: false });
-            input.value = '';
-            renderTodos();
-        });
-
-        window.toggleTodo = (id) => {
-            const todo = todos.find(t => t.id === id);
-            if (todo) todo.completed = !todo.completed;
-            renderTodos();
-        };
-
-        // 3. Модальное окно удаления
-        window.askDelete = (id) => {
-            todoIdToDelete = id;
-            document.getElementById('confirm-modal').classList.remove('hidden');
-        };
-
-        document.getElementById('cancel-delete-btn').addEventListener('click', () => {
-            todoIdToDelete = null;
-            document.getElementById('confirm-modal').classList.add('hidden');
-        });
-
-        document.getElementById('confirm-delete-btn').addEventListener('click', () => {
-            todos = todos.filter(t => t.id !== todoIdToDelete);
-            todoIdToDelete = null;
-            document.getElementById('confirm-modal').classList.add('hidden');
-            renderTodos();
-        });
-
-        // Фильтры
-        document.querySelectorAll('.filters button').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
-                e.target.classList.add('active');
-                currentFilter = e.target.getAttribute('data-filter');
-                renderTodos();
-            });
-        });
-
-        // 4. Сетевой запрос для тренировки page.route()
-        document.getElementById('fetch-data-btn').addEventListener('click', async () => {
-            const resultEl = document.getElementById('api-result');
-            resultEl.textContent = 'Загрузка...';
-            try {
-                const res = await fetch('/api/status');
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data = await res.json();
-                resultEl.textContent = `Ответ: ${data.status}`;
-            } catch (err) {
-                resultEl.textContent = `Ошибка сети: ${err.message}`;
-            }
-        });
-
-        // 5. Загрузка файла
-        document.getElementById('file-upload').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            document.getElementById('file-info').textContent = file 
-                ? `Выбран файл: ${file.name} (${file.size} байт)` 
-                : '';
-        });
+      // 5. Загрузка файла
+      document.getElementById('file-upload').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        document.getElementById('file-info').textContent = file
+          ? `Выбран файл: ${file.name} (${file.size} байт)`
+          : '';
+      });
     </script>
-</body>
+  </body>
 </html>

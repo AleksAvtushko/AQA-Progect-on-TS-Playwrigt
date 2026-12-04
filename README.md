@@ -3,21 +3,25 @@
 Это проект построен для демонстрации работы с архетектурой автотестов на базе Playwright -> TypeScript, с использованием fixtures и PageObject моделей.
 
 ## 🛠 Стек технологий
-*   **Язык:** TypeScript
-*   **Фреймворк:** Playwright
-*   **Паттерн:** Page Object Model (POM)
-*   **Архитектура:** Кастомные фикстуры (Fixtures)
+
+- **Язык:** TypeScript
+- **Фреймворк:** Playwright
+- **Архитектура:** Page Object Model (POM) + Кастомные фикстуры
+- **Сервер:** `serve` (локальный HTTP-сервер для эмуляции реального окружения)
 
 ## 📁 Структура проекта
-*   `index.html` — локальное веб-приложение (форма авторизации и дашборда) для тестирования.
-*   `pages/` — Page Object классы (описание страниц и их элементов).
-    *   `LoginPage.ts` — класс страницы авторизации.
-    *   `DashboardPage.ts` - класс страницы дашборда
-*   `fixtures/` — кастомные фикстуры Playwright для подготовки окружения.
-    *   `base.ts` — расширение базового теста, создание Page Object'ов.
-*   `tests/e2e/` — сами тесты (End-to-End).
-    *   `login.spec.ts` — тесты авторизации (позитивные и негативные сценарии).
-    *   `dashboard.spec.ts` - 
+
+- `index.html` — локальное веб-приложение (Sandbox) для тестирования (авторизация, CRUD-операции, модальные окна, работа с API и файлами).
+- `pages/` — Page Object классы:
+  - `LoginPage.ts` — страница авторизации.
+  - `DashboardPage.ts` — панель управления (список задач, фильтры, выход).
+- `fixtures/` — кастомные фикстуры Playwright:
+  - `base.ts` — расширение базового `test`, генерация авторизованных состояний.
+- `tests/` — тесты (E2E и API):
+  - `e2e/login.spec.ts` — тесты авторизации (позитивные, негативные, проверка лейблов).
+  - `e2e/dashboard.spec.ts` — тесты панели управления (добавление, удаление задач, фильтры, hover-меню, выход).
+  - `api/api.spec.ts` — тесты перехвата сетевых запросов (мокирование 200 OK и 500 Error).
+- `playwright.config.ts` — конфигурация (настроен автоматический запуск локального сервера).
 
 ## 🚀 Как запустить проект
 
@@ -25,23 +29,28 @@
    ```bash
    npm install
 
+   ```
 2. Установите браузеры для Playwright:
-    ```bash
-    npx playwright install
+   ```bash
+   npx playwright install
 
+   ```
 3. Запустите все тесты в фоновом режиме (Headless):
-    ```bash
-    npx playwright test
+   ```bash
+   npx playwright test
 
+   ```
 4. Запустите тесты в интерактивном режиме (с открытием браузера):
-    ```bash
-    npx playwright test --headed
+   ```bash
+   npx playwright test --headed
 
+   ```
 5. Посмотрите отчет о прохождении тестов:
-    ```bash
-    npx playwright show-report
+   ```bash
+   npx playwright show-report
 
+   ```
 6. Запуск playwright UI
-    ```bash
-    npx playwright test --ui
-    
+   ```bash
+   npx playwright test --ui
+   ```

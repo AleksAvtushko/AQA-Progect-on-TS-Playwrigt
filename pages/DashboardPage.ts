@@ -8,7 +8,7 @@ export class DashboardPage {
   readonly todoItem: Locator;
   readonly confirmModal: Locator;
   readonly modalMessage: Locator;
-  
+
   readonly logoutButton: Locator;
   readonly todoFilterButtonAll: Locator;
   readonly todoFilterButtonActive: Locator;
@@ -20,7 +20,6 @@ export class DashboardPage {
   readonly confirmDeleteButton: Locator;
   readonly cancelDeleteButton: Locator;
   //Хронение текстовых переменный
-
 
   constructor(page: Page) {
     this.page = page;
@@ -42,8 +41,5 @@ export class DashboardPage {
     this.deleteTodoButton = page.getByTestId('delete-todo-btn');
     this.confirmDeleteButton = page.getByTestId('confirm-delete-btn');
     this.cancelDeleteButton = page.getByTestId('cancel-delete-btn');
-
-    
   }
-
 }

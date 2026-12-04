@@ -61,7 +61,3 @@
    ```bash
    npm run format
    ```
-8. Отформатируйте код (Prettier):
-    ```bash
-    npm run format
-    ```
